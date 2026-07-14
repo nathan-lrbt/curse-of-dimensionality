@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dimensonality : a blessing and a curse</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <!-- Stylesheets (CSS) -->
+    <link href="css/normalize.css" rel="stylesheet" />
+    <link href="css/constants.css" rel="stylesheet" />
+    <link href="css/main.css" rel="stylesheet" />
+    <link href="css/buttons.css" rel="stylesheet" />
+    <link href="css/loading.css" rel="stylesheet" />
+    <link rel="stylesheet" type="text/css" href="css/jsxgraph.css" />
+    <!-- External librairies scripts (JS) -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js"></script>
+    <script src="js/jsxgraphcore.js"></script>
+    <script src="js/chart.umd.min.js"></script>
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: { "[+]": [["$", "$"]] },
+        },
+      };
+    </script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+    ></script>
+    <!-- Custom scripts (JS) -->
+    <script src="js/main.js"></script>
+    <script src="python/py_scripts.js"></script>
+    <script src="js/setupPython.js" type="module"></script>
+    <script src="js/graphs_curse.js" type="module"></script>
+    <script src="js/graphs_blessing.js" type="module"></script>
+    <script src="js/formatting_code.js" type="module"></script>
+    <!-- Inter Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body id="top" class="inter-base loading">
+    <!-- Exemple d'un graph JSXGraph -->
+    <!-- <div id="box" class="jxgbox" style="width: 500px; aspect-ratio: 1/1"></div>
+    <script>
+      var board = JXG.JSXGraph.initBoard("box", {
+        boundingbox: [-10, 10, 10, -10],
+        axis: true,
+        });
+      </script> -->
+
+    <!-- Overlays for theme switch FX -->
+    <div class="overlay overlay-1"></div>
+    <div class="overlay overlay-2"></div>
+    <div class="overlay overlay-3"></div>
+
+    <!-- Main loading spinner -->
+    <div class="main-loading-spinner-container">
+      <div class="main-loading-spinner loading-spinner"></div>
+    </div>
+
+    <!-- Page content -->
+    <main class="main">
+      <!-- Title and subtitle -->
+      <div class="title-block">
+        <h1 class="main-title">
+          The
+          <span
+            >two sides
+            <!-- <img
+              src="assets/doodle-line.svg"
+              alt="doodle line"
+              class="doodle-line"
+            /> -->
+          </span>
+          of dimensionality.
+        </h1>
+        <p class="main-subtitle">
+          Learn how increasing data dimensionality can lead to powerful results:
+          both positive and negative
+        </p>
+      </div>
+      <!-- Buttons to switch theme -->
+      <div class="controls-block">
+        <div class="btn-wrapper">
+          <button class="btn-1 benefits-btn btn-hover-fx active">
+            The benefits of dimensionality
+          </button>
+        </div>
+        <div class="btn-wrapper">
+          <button class="btn-2 curse-btn btn-hover-fx">
+            The curse of dimensionality
+          </button>
+        </div>
+      </div>
+      <!-- Main page content -->
+      <section class="main-layout">
+        <!-- Scrollable page content -->
+        <div class="main-content">
+          <div id="intro" class="content-block benefits anchor">
+            <a href="#intro" class="toc-link unformat-href">
+              <h2>Introduction</h2>
+            </a>
+            <p>
+              In data science, when we increase the number of dimensions of the
+              vector space in which the data is located, we observe a mixed
+              impact on the relationships between the data.
+            </p>
+            <p>
+              On one hand, we observe a beneficial effect that results directly
+              from the weak law of large numbers. On the other hand, increasing
+              the dimensions of the vector space can have surprising negative
+              effects.
+            </p>
+            <p>
+              We will start by presenting the beneficial aspects, then in a
+              second part we will address what is commonly called the "curse of
+              dimensionality".
+            </p>
+          </div>
+
+          <div id="section-1" class="content-block benefits anchor">
+            <a href="#section-1" class="toc-link unformat-href">
+              <h2>The Benefits of Dimensionality</h2>
+            </a>
+            <p>
+              Let us consider a sample of random variables that are independent
+              and identically distributed (i.i.d.). As we increase the number of
+              observations, we see that the empirical mean (i.e., the observed
+              mean) tends to approach the expected value (the theoretical mean).
+            </p>
+
+            <p>
+              This result follows directly from the weak law of large numbers.
+            </p>
+
+            <p>
+              Let $N$ be independent random variables $\{X_i\}_{i=1}^N$ that are
+              identically distributed such that $X_i \sim p_X$ for all $i = 1,
+              2, \ldots, N$, where $\mathbb{E}[X_i] = \mu$ and
+              $\mathrm{Var}[X_i] = \sigma^2 &lt; \infty$. The weak law of large
+              numbers guarantees that the empirical mean $\bar{X}_N =
+              \frac{1}{N} \sum_{i=1}^N X_i$ converges to the expected value:
+            </p>
+
+            <p>
+              $$ \lim_{N \to \infty} P_X(|\bar{X}_N - \mu| &lt; \epsilon) = 1
+              \quad \forall \epsilon &gt; 0 $$
+            </p>
+
+            <p>
+              In other words, given a distribution $p_X$, the empirical mean
+              $\bar{X}_N$ provides a realistic estimate of the mean $\mu$, and
+              the quality of this estimate improves as $N \to \infty$.
+            </p>
+
+            <p>
+              This is further detailed by the central limit theorem, which
+              states that the standardized error $Z_N$ is distributed according
+              to a normal distribution centered at zero, whose variance is
+              inversely proportional to $N$.
+            </p>
+
+            <div id="proof-1" class="proof">
+              <button class="btn-1 btn-hover">View the proof</button>
+              <div class="proof-collapsable">
+                <main class="proof-content">
+                  <p>The central limit theorem (CLT) states that:</p>
+                  <p>
+                    $$ Z_N = \sqrt{N} \frac{\bar{X}_N - \mu}{\sigma} \sim
+                    \mathcal{N}(0,1) $$
+                  </p>
+
+                  <p>And since $Var(aX) = a^2 Var(X)$</p>
+
+                  <p>
+                    $$ Var\left(\frac{Z_N}{\sqrt{N}}\right) =
+                    \frac{1}{N}Var\left(Z_N\right) = \frac{1}{N} $$
+                  </p>
+
+                  <p>So,</p>
+
+                  <p>
+                    $$ \frac{\bar{X}_N - \mu}{\sigma} = \frac{Z_N}{\sqrt{N}}
+                    \sim \mathcal{N}\left(0, \frac{1}{N}\right) $$
+                  </p>
+
+                  <p>
+                    Which means that the emperical mean follows this
+                    distribution:
+                  </p>
+
+                  <p>
+                    $$ \bar X_N \sim \mathcal N\left(\mu,
+                    \frac{\sigma^2}{N}\right) $$
+                  </p>
+                </main>
+              </div>
+            </div>
+            <p class="quote-block">
+              Try entering a sample size between 2 and 5000, then observe the
+              result: the empirical mean tends to get closer to the theoretical
+              mean $\mu$!
+            </p>
+          </div>
+
+          <div id="benefits-demo" class="content-block benefits anchor">
+            <a href="#benefits-demo" class="toc-link unformat-href">
+              <h2>Demonstrations</h2>
+            </a>
+            <div id="bless-demo-controls">
+              <fieldset>
+                <legend>Distribution from which to sample</legend>
+                <div>
+                  <input
+                    type="radio"
+                    id="bless_unif"
+                    name="bless_distrib"
+                    value="uniform"
+                  />
+                  <label for="l1"
+                    >Uniform - <small>$X \sim U([0, 1))$</small></label
+                  >
+                </div>
+                <div>
+                  <input
+                    type="radio"
+                    id="bless_normal"
+                    name="bless_distrib"
+                    value="normal"
+                    checked
+                  />
+                  <label for="l1"
+                    >Normal - <small>$X \sim N(0,1)$</small></label
+                  >
+                </div>
+                <div>
+                  <input
+                    type="radio"
+                    id="bless_expo"
+                    name="bless_distrib"
+                    value="exponential"
+                  />
+                  <label for="l1"
+                    >Exponential - <small>$X \sim Exp(1)$</small></label
+                  >
+                </div>
+              </fieldset>
+              <label for="blessing-input-1">Number of samples</label>
+              <input
+                type="number"
+                id="blessing-input-1"
+                class="numer-input"
+                value="500"
+                min="0"
+                max="5000"
+                step="100"
+              />
+              <button id="blessing-btn-1" class="btn-3 btn-hover-fx">
+                Generate
+              </button>
+            </div>
+          </div>
+
+          <div id="demo-b-1" class="content-block benefits anchor">
+            <a href="#demo-b-1" class="toc-link unformat-href">
+              <h3>Demonstration - mean convergence</h3>
+            </a>
+
+            <div id="blessing-graph-container-1" class="graph-box">
+              <div class="loading-spinner"></div>
+              <canvas id="blessing-graph-1" class="chartjs"></canvas>
+            </div>
+            <p>
+              We can see that as the number of draws increases, the empirical
+              mean, shown in blue, tends to converge toward the theoretical
+              mean, shown in red. The orange area represents the standard
+              deviation of the empirical mean, which also decreases as the
+              number of samples increases.
+            </p>
+            <p class="quote-block">
+              Note that the CLT implies that for a given number of samples, the
+              blue curve has about 68% chance of landing within the orange zone.
+            </p>
+          </div>
+
+          <div id="demo-b-2" class="content-block benefits anchor">
+            <a href="#demo-b-2" class="toc-link unformat-href">
+              <h3>Demonstration - relative standard deviation</h3>
+            </a>
+            <div id="blessing-graph-container-2" class="graph-box">
+              <div class="loading-spinner"></div>
+              <canvas id="blessing-graph-2" class="chartjs"></canvas>
+            </div>
+            <p>
+              We can observe here that, regardless of the distribution chosen,
+              the standard deviation of the empirical mean decreases like
+              $1/\sqrt{n}$.
+            </p>
+
+            <div id="code-1" class="pycode">
+              <button class="btn-1 btn-hover">View the Python code</button>
+              <div class="pycode-collapsable">
+                <pre
+                  class="pycode-content"
+                ><code class="pycode-inner"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div id="benefits-references" class="content-block benefits anchor">
+            <a href="#benefits-references" class="toc-link unformat-href">
+              <h2>References</h2>
+            </a>
+            <!-- <ul> -->
+            <p>
+              <a
+                href=" https://pgc.unige.ch/main/teachings/details/2025-14X026?year=2025&fac=default-value"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Data Science Master's course, Stéphane Marchand-Maillet,
+                University of Geneva</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://www.cambridge.org/core/books/foundations-of-data-science/6A43CE830DE83BED6CC5171E62B0AA9E"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                A. Blum, J. Hopcroft, and R. Kannan, Foundations of Data
+                Science. Cambridge: Cambridge University Press, 2020.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://www.cambridge.org/core/books/understanding-machine-learning/3059695661405D25673058E43C8BE2A6"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                S. Shalev-Shwartz and S. Ben-David, Understanding Machine
+                Learning: From Theory to Algorithms. Cambridge: Cambridge
+                University Press, 2014.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://en.wikipedia.org/wiki/Curse_of_dimensionality"
+                target="_blank"
+                rel="noreferrer noopener"
+                >Wikipedia - Curse of dimensionality</a
+              >
+            </p>
+            <!-- </ul> -->
+          </div>
+
+          <!-- ======================== CURSE ========================== -->
+
+          <div id="intro-curse" class="content-block curse anchor">
+            <a href="#intro-curse" class="toc-link unformat-href">
+              <h2>Introduction</h2>
+            </a>
+            <p>
+              We have just seen that the precision of the empirical mean of an
+              aggregate of i.i.d. random variables increases with the number of
+              observed samples. However, we also observe an adverse phenomenon
+              when the number of data dimensions increases. This phenomenon is
+              called the curse of dimensionality.
+            </p>
+          </div>
+
+          <div id="section-2" class="content-block curse anchor">
+            <a href="#section-2" class="toc-link unformat-href">
+              <h2>The Curse of Dimensionality</h2>
+            </a>
+            <p>
+              If we consider the $l_p$ norm distance between all pairs of
+              vectors in our set, we observe a phenomenon of concentration
+              similar to that observed in the beneficial aspect. In fact, the
+              sum in the $l_p$ norm acts as an aggregate. We can then show that
+              the average distance increases faster than the variance, creating
+              this concentration phenomenon.
+            </p>
+
+            <p>
+              Let $D$ be a metric space of dimension $D$ (for example, $(\mathbb
+              R^D, L_p)$). A point $x_i$ in this space is a vector with $D$
+              components $x_i = \{x_1^1, \dots, x_i^D\}$ that can be modeled as
+              a set of $D$ i.i.d. random variables:
+            </p>
+
+            <p>$$X_i = \{X_1^1, \dots, X_i^D\}$$</p>
+            <p>
+              where $X_i^j \sim f_X, j = 1, 2, \dots, D, f_X$ is a distribution
+              in 1 dimension.
+            </p>
+
+            <p>
+              Let $\{ X_i \}_{i=1}^N$ be $N$ points of dimension $D$; the $L_p$
+              distance between $x_i$ and $x_j$ is defined by:
+            </p>
+            <p>
+              $$||x_i - x_j||_p = \left[ \sum_{k=1}^{D}{(x_i^k - x_j^k)}
+              \right]^{1/p}, \text{for} \ 1 \leq p \lt \infty$$
+            </p>
+            <p>and with the special case:</p>
+            <p>
+              $$||x_i - x_j||_\infty = \lim_{p \to \infty} {\left[
+              \sum_{k=1}^{D}{(x_i^k - x_j^k)} \right]^{1/p}} =
+              \max_{k=1,2,\dots,D} {\left(x_i^k - x_j^k \right)}$$
+            </p>
+            <p class="quote-block">
+              Note that the sum acts as an aggregation, and we expect that
+              $||x_i - x_j||_p$ converges as $D \to \infty$.
+            </p>
+          </div>
+
+          <div id="curse-demo" class="content-block curse anchor">
+            <a href="#curse-demo" class="toc-link unformat-href">
+              <h2>Demonstrations</h2>
+            </a>
+            <p class="quote-block">
+              While the following demonstrations are all linked, be mindful that
+              there are two generation buttons. This allows you to compare
+              different sets of parameters, but if you want to sync all graphs
+              make sure to press both buttons.
+            </p>
+            <div id="curse-demo-norm-controls">
+              <fieldset>
+                <legend>Norm to be used in calculations</legend>
+                <div>
+                  <input type="radio" id="l1" name="norm" value="l1" />
+                  <label for="l1">$L_1$ norm</label>
+                </div>
+                <div>
+                  <input type="radio" id="l2" name="norm" value="l2" checked />
+                  <label for="l1">$L_2$ norm</label>
+                </div>
+                <div>
+                  <input type="radio" id="linf" name="norm" value="linf" />
+                  <label for="l1">$L_\infty$ norm</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Distribution from which to sample</legend>
+                <div>
+                  <input
+                    type="radio"
+                    id="unif"
+                    name="distrib"
+                    value="uniform"
+                  />
+                  <label for="l1"
+                    >Uniform - <small>$X \sim U([0, 1))$</small></label
+                  >
+                </div>
+                <div>
+                  <input
+                    type="radio"
+                    id="normal"
+                    name="distrib"
+                    value="normal"
+                    checked
+                  />
+                  <label for="l1"
+                    >Normal - <small>$X \sim N(0,1)$</small></label
+                  >
+                </div>
+                <div>
+                  <input
+                    type="radio"
+                    id="expo"
+                    name="distrib"
+                    value="exponential"
+                  />
+                  <label for="l1"
+                    >Exponential - <small>$X \sim Exp(1)$</small></label
+                  >
+                </div>
+              </fieldset>
+            </div>
+
+            <div style="margin-top: 12px" id="code-2" class="pycode">
+              <button class="btn-1 btn-hover">View the Python code</button>
+              <div class="pycode-collapsable">
+                <pre
+                  class="pycode-content"
+                ><code class="pycode-inner"></code></pre>
+              </div>
+            </div>
+
+            <div id="demo-1" class="content-block curse anchor">
+              <a href="#demo-1" class="toc-link unformat-href">
+                <h3>
+                  Demonstration - 2D projection of multidimensional vectors
+                </h3>
+              </a>
+              <div id="curse-demo-controls-1">
+                <label for="curse-nInput-1"
+                  >Number of samples for first graph</label
+                >
+                <input
+                  type="number"
+                  id="curse-nInput-1"
+                  value="3000"
+                  min="0"
+                  max="50000"
+                  step="500"
+                />
+                <label for="curse-dInput-1">Number of dimensions</label>
+                <input
+                  type="range"
+                  id="curse-dInput-1"
+                  name="dimension"
+                  value="35"
+                  min="2"
+                  max="100"
+                />
+                <p>Valeur&nbsp;: <output id="dvalue"></output></p>
+                <button id="curse-btn-1" class="btn-3 btn-hover-fx">
+                  Generate
+                </button>
+              </div>
+              <div id="curse-graph-container-1" class="graph-box">
+                <div class="loading-spinner"></div>
+                <canvas id="curse-graph-1" class="chartjs"></canvas>
+              </div>
+              <p>
+                Here, we select $N$ points in $D$ dimensions. We then choose a
+                random point as the center and calculate the $L_p$ norm distance
+                to all other points in the set.
+              </p>
+              <p>
+                Each point is then placed on a $2D$ circle where the radius
+                represents the distance between the point and the center, and
+                the angle is random.
+              </p>
+              <p>
+                The red ring represents a circle of radius $\mu$, which is the
+                average distance between the central point and the other points.
+                Because the visualization remains to scale, pay close attention
+                to the axes : they expand as both the dimensionality and $\mu$
+                increase. At the same time, notice how the ring of points
+                tightens. This show that altought distances increase, they
+                concentrate around the mean.
+              </p>
+
+              <p class="quote-block">
+                Note that the angles here are for illustrative purposes only,
+                they say nothing about the actual position of the points in $D$
+                dimensions. This is a trick that allows us to represent
+                high-dimensional points in 2D.
+              </p>
+
+              <div id="code-3" class="pycode">
+                <button class="btn-1 btn-hover">View the Python code</button>
+                <div class="pycode-collapsable">
+                  <pre
+                    class="pycode-content"
+                  ><code class="pycode-inner"></code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div id="demo-2" class="content-block curse anchor">
+              <a href="#demo-2" class="toc-link unformat-href">
+                <h3>Demonstration - Pairwise distances</h3>
+              </a>
+              <div id="curse-demo-controls-2">
+                <label for="curse-nInput-2"
+                  >Number of samples for other graphs</label
+                >
+                <input
+                  type="number"
+                  id="curse-nInput-2"
+                  value="500"
+                  min="0"
+                  max="5000"
+                  step="100"
+                />
+                <button id="curse-btn-2" class="btn-3 btn-hover-fx">
+                  Generate
+                </button>
+              </div>
+              <div id="curse-graph-container-2" class="graph-box">
+                <div class="loading-spinner"></div>
+                <canvas id="curse-graph-2" class="chartjs"></canvas>
+              </div>
+              <p>
+                Here, we randomly plot $N$ points of dimensions from 1 to 128,
+                and then calculate the $L_p$ norm distance between each pair of
+                points. We then represent the distance between the points as a
+                histogram.
+              </p>
+              <p>
+                As the dimensionality increases, the histograms shift to the
+                right but we don't yet observation a concentration phenomenon.
+                The spread of absolute distances between every pair of points
+                stays roughly the same. However, things change when you compare
+                relative distances instead of absolute ones.
+              </p>
+            </div>
+          </div>
+
+          <div id="demo-3" class="content-block curse anchor">
+            <a href="#demo-3" class="toc-link unformat-href">
+              <h3>Demonstration - Normalized pairwise distances</h3>
+            </a>
+            <div id="curse-graph-container-3" class="graph-box">
+              <div class="loading-spinner"></div>
+              <canvas id="curse-graph-3" class="chartjs"></canvas>
+            </div>
+            <p>
+              Indeed, by normalizing the distances between points by dividing
+              them by the average distance (or the maximum distance in the case
+              of a uniform distribution), we observe that the width of the
+              histograms decreases as the dimensionality increases.
+            </p>
+            <p>
+              As a result, the relative distances between points tend to cluster
+              together in high dimensions. Thus, the points are all roughly the
+              same distance apart from one another.
+            </p>
+          </div>
+
+          <div id="demo-4" class="content-block curse anchor">
+            <a href="#demo-4" class="toc-link unformat-href">
+              <h3>Demonstration - σ/μ goes to zero</h3>
+            </a>
+            <div id="curse-graph-container-4" class="graph-box">
+              <div class="loading-spinner"></div>
+              <canvas id="curse-graph-4" class="chartjs"></canvas>
+            </div>
+            <p>
+              We plot here the coefficient of variation, calculated using the
+              formula: $\sigma/\mu$
+            </p>
+            <p>
+              The fact that this quantity tends to $0$ as $D \to \infty$ is
+              mathematically consistent with the observations made in the
+              previous proofs: The average distance between the points increases
+              more rapidly than the standard deviation. Therefore, the relative
+              distance between the points tends to concentrate around the
+              average distance as $D$ increases.
+            </p>
+            <p class="quote-block">
+              In real life, this concentration phenomenon negatively impacts the
+              effectiveness of machine learning algorithms that rely on the
+              average distance between data points: kNN, classifiers, etc. That
+              is why this phenomenon is referred to in the literature as "the
+              curse of dimensionality".
+            </p>
+
+            <div id="code-4" class="pycode">
+              <button class="btn-1 btn-hover">View the Python code</button>
+              <div class="pycode-collapsable">
+                <pre
+                  class="pycode-content"
+                ><code class="pycode-inner"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div id="curse-references" class="content-block curse anchor">
+            <a href="#curse-references" class="toc-link unformat-href">
+              <h2>References</h2>
+            </a>
+            <!-- <ul> -->
+            <p>
+              <a
+                href=" https://pgc.unige.ch/main/teachings/details/2025-14X026?year=2025&fac=default-value"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Data Science Master's course, Stéphane Marchand-Maillet,
+                University of Geneva</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://www.cambridge.org/core/books/foundations-of-data-science/6A43CE830DE83BED6CC5171E62B0AA9E"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                A. Blum, J. Hopcroft, and R. Kannan, Foundations of Data
+                Science. Cambridge: Cambridge University Press, 2020.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://www.cambridge.org/core/books/understanding-machine-learning/3059695661405D25673058E43C8BE2A6"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                S. Shalev-Shwartz and S. Ben-David, Understanding Machine
+                Learning: From Theory to Algorithms. Cambridge: Cambridge
+                University Press, 2014.</a
+              >
+            </p>
+            <p>
+              <a
+                href="https://en.wikipedia.org/wiki/Curse_of_dimensionality"
+                target="_blank"
+                rel="noreferrer noopener"
+                >Wikipedia - Curse of dimensionality</a
+              >
+            </p>
+            <!-- </ul> -->
+          </div>
+        </div>
+
+        <!-- Sticky dynamic table of contents -->
+        <aside class="content-block toc benefits">
+          <a href="#top">
+            <p>Top of the page</p>
+          </a>
+        </aside>
+      </section>
+      <footer class="main-footer">
+        <p>
+          Built by
+          <a
+            href="https://www.linkedin.com/in/brahim-elandaloussi/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Brahim Elandaloussi</a
+          >,
+          <a
+            href="https://www.linkedin.com/in/nathan-lherbette/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Nathan Lherbette</a
+          >
+          &
+          <a 
+          href="https://www.linkedin.com/in/raizza-romano/"
+          target="_blank"
+          rel="noopener noreferrer"
+            >Raïzza Romano</a
+          >
+          for
+          <a
+            href="https://learn-ai.unige.ch/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >learn-ai.unige.ch</a
+          >
+          - MIT License 2026
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
